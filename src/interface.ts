@@ -48,6 +48,16 @@ export interface ChangeTenantOptions {
   pushTokenAction?: PushTokenAction;
 }
 
+export type LocationPermission = 'always' | 'while_using' | 'denied';
+
+export interface LocationPayload {
+  lat: number;
+  lng: number;
+  accuracy_m: number;
+  recorded_at?: string;
+  permission?: LocationPermission;
+}
+
 export interface ResponseOptions {
   status: RESPONSE_STATUS.ERROR | RESPONSE_STATUS.SUCCESS;
   statusCode?: number;

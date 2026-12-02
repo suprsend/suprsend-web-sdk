@@ -2,6 +2,8 @@ import { SuprSend } from './index';
 import {
   Dictionary,
   ERROR_TYPE,
+  LocationPayload,
+  LocationPermission,
   RESPONSE_STATUS,
   ValidatedDataOptions,
 } from './interface';
@@ -17,6 +19,15 @@ import {
 import Preferences from './preferences';
 
 const DEVICE_ID_KEY = 'ss_device_id';
+const LOCATION_PERMISSIONS: LocationPermission[] = [
+  'always',
+  'while_using',
+  'denied',
+];
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
 
 export default class User {
   private config: SuprSend;
@@ -571,5 +582,86 @@ export default class User {
     }
 
     return this.setInternal({ $timezone: timezone });
+  }
+
+  /**
+   * Sends the user's location for the active tenant (or `default` tenant if none is set).
+   * lat must be between -90 and 90, lng between -180 and 180 and accuracy_m (in meters) must be >= 0.
+   * recorded_at is an ISO 8601 date string and defaults to the current time.
+   * permission is optional and must be one of 'always', 'while_using' or 'denied'.
+   */
+  async setLocation(location: LocationPayload) {
+    const validationError = (errorMessage: string) =>
+      getResponsePayload({
+        status: RESPONSE_STATUS.ERROR,
+        errorType: ERROR_TYPE.VALIDATION_ERROR,
+        errorMessage,
+      });
+
+    if (!location || typeof location !== 'object') {
+      return validationError('provided location is invalid, must be an object');
+    }
+
+    const { lat, lng, accuracy_m, recorded_at, permission } = location;
+
+    if (!isFiniteNumber(lat) || lat < -90 || lat > 90) {
+      return validationError('lat must be a number between -90 and 90');
+    }
+
+    if (!isFiniteNumber(lng) || lng < -180 || lng > 180) {
+      return validationError('lng must be a number between -180 and 180');
+    }
+
+    if (!isFiniteNumber(accuracy_m) || accuracy_m < 0) {
+      return validationError(
+        'accuracy_m must be a number greater than or equal to 0'
+      );
+    }
+
+    let recordedAt: string;
+    if (recorded_at === undefined) {
+      recordedAt = new Date().toISOString();
+    } else if (
+      typeof recorded_at === 'string' &&
+      !isNaN(Date.parse(recorded_at))
+    ) {
+      recordedAt = new Date(recorded_at).toISOString();
+    } else {
+      return validationError(
+        'recorded_at must be a valid ISO 8601 date string'
+      );
+    }
+
+    if (
+      permission !== undefined &&
+      !LOCATION_PERMISSIONS.includes(permission)
+    ) {
+      return validationError(
+        "permission must be one of 'always', 'while_using' or 'denied'"
+      );
+    }
+
+    const payload: Dictionary = {
+      lat,
+      lng,
+      accuracy_m,
+      recorded_at: recordedAt,
+      device_id: this.getDeviceId(),
+      $insert_id: uuid(),
+      $time: epochMs(),
+    };
+
+    if (permission !== undefined) {
+      payload.permission = permission;
+    }
+
+    const distinctId = encodeURIComponent(String(this.config.distinctId));
+    const tenantId = encodeURIComponent(this.config.tenantId || 'default');
+
+    return this.config.client().request({
+      type: 'post',
+      url: `${this.config.host}/v1/user/${distinctId}/tenant/${tenantId}/location`,
+      payload,
+    });
   }
 }

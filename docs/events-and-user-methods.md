@@ -74,6 +74,42 @@ await suprSendClient.user.setPreferredLanguage(language: string)
 await suprSendClient.user.setPreferredLanguage("en")
 ```
 
+#### Set Location
+
+This method sends the user's current location to SuprSend. The location is recorded against the active tenant set in [identify](../README.md#2-authenticate-user) or [changeTenant](../README.md#change-active-tenant), or against the `default` tenant if none is set.
+
+```typescript
+await suprSendClient.user.setLocation(location: {
+  lat: number,
+  lng: number,
+  accuracy_m: number,
+  recorded_at?: string,
+  permission?: 'always' | 'while_using' | 'denied',
+})
+```
+
+```typescript
+navigator.geolocation.getCurrentPosition(async (position) => {
+  await suprSendClient.user.setLocation({
+    lat: position.coords.latitude,
+    lng: position.coords.longitude,
+    accuracy_m: position.coords.accuracy,
+    recorded_at: new Date(position.timestamp).toISOString(),
+    permission: 'while_using',
+  });
+});
+```
+
+| Properties   | Description                                                                                                                                         |
+| :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lat\*        | Latitude, between -90 and 90.                                                                                                                       |
+| lng\*        | Longitude, between -180 and 180.                                                                                                                    |
+| accuracy_m\* | Accuracy radius in meters, must be 0 or more. Locations with accuracy worse than 500 meters are accepted but dropped by SuprSend as low accuracy.   |
+| recorded_at  | Time the location was captured, as an ISO 8601 date string. Defaults to the current time.                                                           |
+| permission   | Location permission the user has granted: `always`, `while_using` or `denied`. Browsers don't tell these apart, so pass `while_using` when granted. |
+
+If you are using a userToken, make sure the active tenant matches `scope.tenant_id` passed while creating [userToken](https://docs.suprsend.com/docs/client-authentication#2-creating-signed-user-jwt-token) else error will be thrown due to scope mismatching.
+
 #### Set
 
 Set is used to set the custom user property or properties. If already property is already present value will be replaced.
