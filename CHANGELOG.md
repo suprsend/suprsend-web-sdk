@@ -4,7 +4,7 @@
 
 ### Added
 
-- `suprSendClient.user.setLocation({ lat, lng, accuracy_m, recorded_at?, permission? })` sends the user's location for the active tenant (or the `default` tenant if none is set). `recorded_at` defaults to the current time, and `permission` can be `always`, `while_using` or `denied`.
+- `suprSendClient.user.setLocation({ lat, lng, accuracy_m, recorded_at?, permission? })` sends the user's location for the active tenant (or the `default` tenant if none is set). `recorded_at` defaults to the current time, and `permission` can be `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`.
 
 [5.6.0]: https://github.com/suprsend/suprsend-web-sdk/compare/v5.5.0...v5.6.0
 

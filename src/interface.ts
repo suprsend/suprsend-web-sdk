@@ -48,7 +48,13 @@ export interface ChangeTenantOptions {
   pushTokenAction?: PushTokenAction;
 }
 
-export type LocationPermission = 'always' | 'while_using' | 'denied';
+export type LocationPermission =
+  | 'always'
+  | 'while_using'
+  | 'denied'
+  | 'restricted'
+  | 'prompt'
+  | 'unknown';
 
 export interface LocationPayload {
   lat: number;

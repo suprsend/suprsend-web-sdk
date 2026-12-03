@@ -84,7 +84,7 @@ await suprSendClient.user.setLocation(location: {
   lng: number,
   accuracy_m: number,
   recorded_at?: string,
-  permission?: 'always' | 'while_using' | 'denied',
+  permission?: 'always' | 'while_using' | 'denied' | 'restricted' | 'prompt' | 'unknown',
 })
 ```
 
@@ -100,13 +100,13 @@ navigator.geolocation.getCurrentPosition(async (position) => {
 });
 ```
 
-| Properties   | Description                                                                                                                                         |
-| :----------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
-| lat\*        | Latitude, between -90 and 90.                                                                                                                       |
-| lng\*        | Longitude, between -180 and 180.                                                                                                                    |
-| accuracy_m\* | Accuracy radius in meters, must be 0 or more. Locations with accuracy worse than 500 meters are accepted but dropped by SuprSend as low accuracy.   |
-| recorded_at  | Time the location was captured, as an ISO 8601 date string. Defaults to the current time.                                                           |
-| permission   | Location permission the user has granted: `always`, `while_using` or `denied`. Browsers don't tell these apart, so pass `while_using` when granted. |
+| Properties   | Description                                                                                                                                                                            |
+| :----------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| lat\*        | Latitude, between -90 and 90.                                                                                                                                                          |
+| lng\*        | Longitude, between -180 and 180.                                                                                                                                                       |
+| accuracy_m\* | Accuracy radius in meters, must be 0 or more. Locations with accuracy worse than 500 meters are accepted but dropped by SuprSend as low accuracy.                                      |
+| recorded_at  | Time the location was captured, as an ISO 8601 date string. Defaults to the current time.                                                                                              |
+| permission   | Location permission state: `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`. Browsers report only granted, denied or prompt, so pass `while_using` when granted. |
 
 If you are using a userToken, make sure the active tenant matches `scope.tenant_id` passed while creating [userToken](https://docs.suprsend.com/docs/client-authentication#2-creating-signed-user-jwt-token) else error will be thrown due to scope mismatching.
 
