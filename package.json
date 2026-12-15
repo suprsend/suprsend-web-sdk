@@ -48,7 +48,7 @@
     "rimraf": "4.4.1",
     "typescript": "^5.5.3",
     "typescript-eslint": "^8",
-    "vite": "^6.4.2",
+    "vite": "^6.4.6",
     "vite-plugin-dts": "^4.5.4"
   },
   "dependencies": {
