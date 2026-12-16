@@ -659,7 +659,7 @@ export default class User {
     }
 
     const distinctId = encodeURIComponent(String(this.config.distinctId));
-    // tenant_id goes in the query string; without it the server uses the `default` tenant
+    // tenant_id goes in the query string, and only when a tenant is set
     const tenantId = this.config.tenantId;
     const query = tenantId ? `?tenant_id=${encodeURIComponent(tenantId)}` : '';
 
