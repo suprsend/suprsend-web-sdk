@@ -659,11 +659,13 @@ export default class User {
     }
 
     const distinctId = encodeURIComponent(String(this.config.distinctId));
-    const tenantId = encodeURIComponent(this.config.tenantId || 'default');
+    // tenant_id goes in the query string; without it the server uses the `default` tenant
+    const tenantId = this.config.tenantId;
+    const query = tenantId ? `?tenant_id=${encodeURIComponent(tenantId)}` : '';
 
     return this.config.client().request({
       type: 'post',
-      url: `${this.config.host}/v1/user/${distinctId}/tenant/${tenantId}/location`,
+      url: `${this.config.host}/v1/user/${distinctId}/location${query}`,
       payload,
     });
   }
