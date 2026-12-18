@@ -22,6 +22,7 @@ const DEVICE_ID_KEY = 'ss_device_id';
 const LOCATION_PERMISSIONS: LocationPermission[] = [
   'always',
   'while_using',
+  'granted',
   'denied',
   'restricted',
   'prompt',
@@ -591,7 +592,7 @@ export default class User {
    * Sends the user's location for the active tenant (or `default` tenant if none is set).
    * lat must be between -90 and 90, lng between -180 and 180 and accuracy_m (in meters) must be >= 0.
    * recorded_at is an ISO 8601 date string and defaults to the current time.
-   * permission is optional and must be one of 'always', 'while_using', 'denied', 'restricted', 'prompt' or 'unknown'.
+   * permission is optional and must be one of 'always', 'while_using', 'granted', 'denied', 'restricted', 'prompt' or 'unknown'.
    */
   async setLocation(location: LocationPayload) {
     const validationError = (errorMessage: string) =>
@@ -640,7 +641,7 @@ export default class User {
       !LOCATION_PERMISSIONS.includes(permission)
     ) {
       return validationError(
-        "permission must be one of 'always', 'while_using', 'denied', 'restricted', 'prompt' or 'unknown'"
+        "permission must be one of 'always', 'while_using', 'granted', 'denied', 'restricted', 'prompt' or 'unknown'"
       );
     }
 

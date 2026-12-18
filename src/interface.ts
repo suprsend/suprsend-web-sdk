@@ -51,6 +51,7 @@ export interface ChangeTenantOptions {
 export type LocationPermission =
   | 'always'
   | 'while_using'
+  | 'granted'
   | 'denied'
   | 'restricted'
   | 'prompt'
