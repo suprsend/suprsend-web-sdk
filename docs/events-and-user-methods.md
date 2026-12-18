@@ -108,6 +108,8 @@ navigator.geolocation.getCurrentPosition(async (position) => {
 | recorded_at  | Time the location was captured, as an ISO 8601 date string. Defaults to the current time.                                                                                              |
 | permission   | Location permission state: `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`. Browsers report only granted, denied or prompt, so pass `while_using` when granted. |
 
+The SDK doesn't read the location or ask for location permission itself. Get the location from the browser's [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) as shown above and pass it in. Invalid values return a `VALIDATION_ERROR` response without making a request.
+
 If you are using a userToken, make sure the active tenant matches `scope.tenant_id` passed while creating [userToken](https://docs.suprsend.com/docs/client-authentication#2-creating-signed-user-jwt-token) else error will be thrown due to scope mismatching.
 
 #### Set
