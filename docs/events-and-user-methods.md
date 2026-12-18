@@ -84,7 +84,7 @@ await suprSendClient.user.setLocation(location: {
   lng: number,
   accuracy_m: number,
   recorded_at?: string,
-  permission?: 'always' | 'while_using' | 'denied' | 'restricted' | 'prompt' | 'unknown',
+  permission?: 'granted' | 'denied' | 'prompt',
 })
 ```
 
@@ -95,7 +95,7 @@ navigator.geolocation.getCurrentPosition(async (position) => {
     lng: position.coords.longitude,
     accuracy_m: position.coords.accuracy,
     recorded_at: new Date(position.timestamp).toISOString(),
-    permission: 'while_using',
+    permission: 'granted',
   });
 });
 ```
@@ -106,7 +106,7 @@ navigator.geolocation.getCurrentPosition(async (position) => {
 | lng\*        | Longitude, between -180 and 180.                                                                                                                                                       |
 | accuracy_m\* | Accuracy radius in meters, must be 0 or more. Locations with accuracy worse than 500 meters are accepted but dropped by SuprSend as low accuracy.                                      |
 | recorded_at  | Time the location was captured, as an ISO 8601 date string. Defaults to the current time.                                                                                              |
-| permission   | Location permission state: `always`, `while_using`, `denied`, `restricted`, `prompt` or `unknown`. Browsers report only granted, denied or prompt, so pass `while_using` when granted. |
+| permission   | Location permission state: `granted`, `denied` or `prompt`. |
 
 The SDK doesn't read the location or ask for location permission itself. Get the location from the browser's [Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) as shown above and pass it in. Invalid values return a `VALIDATION_ERROR` response without making a request.
 
