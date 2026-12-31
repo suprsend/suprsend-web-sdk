@@ -168,6 +168,7 @@ export default class SuprSend {
         tenant_id: this.tenantId || null,
         properties: {
           $identified_id: distinctId,
+          $anon_id: distinctId,
         },
       });
     } else {
